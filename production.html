@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <title>Hello, world!</title>
+</head>
+
+
+<style>
+    .navbar {
+        transition: background 0.4s, color 0.4s;
+    }
+
+    .navbar.initial {
+        background-color: rgb(12, 12, 12) !important;
+    }
+
+    .navbar.scrolled {
+        background-color: rgba(118, 116, 117, 0.8) !important;
+        /* أسود فاتح شفاف قليلاً */
+        transition: background 0.4s;
+    }
+
+
+    .navbar .nav-link {
+        color: rgb(229, 225, 225) !important;
+        position: relative;
+        transition: color 0.3s;
+    }
+
+    .navbar .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 2px;
+        background: #f6eaea;
+        /* لون ثابت */
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+    }
+
+    .navbar .nav-link:hover::after {
+        transform: scaleX(1);
+    }
+
+    .navbar .nav-link:hover {
+        color: #f7ebeb !important;
+    }
+
+    .hero-section {
+        background-image: url("/img/10.jpg");
+        /* مسار الصورة */
+        background-size: cover;
+        /* عشان تغطي كل المساحة */
+        background-position: center;
+        /* الصورة بالنص */
+        background-repeat: no-repeat;
+        /* ما تتكرر الصورة */
+        height: 700px;
+        /* طول البلوك */
+        width: 100%;
+        /* عرضه كامل */
+    }
+
+    .hero-s {
+        background-image: url("/img/30.webp");
+        /* مسار الصورة */
+        background-size: cover;
+        /* عشان تغطي كل المساحة */
+        background-position: center;
+        /* الصورة بالنص */
+        background-repeat: no-repeat;
+        /* ما تتكرر الصورة */
+        height: 600px;
+        /* طول البلوك */
+        width: 100%;
+        /* عرضه كامل */
+    }
+
+
+    .fixed-img {
+        height: 270px;
+        /* بتقدر تغير الطول حسب ما بتحب */
+        object-fit: cover;
+        /* يقص الصورة ويحافظ على شكلها */
+        width: 250px;
+    }
+
+    p {
+        font-family: serif;
+    }
+
+    .navbar .dropdown-toggle::after {
+        border-top: .3em solid #e9e3e3 !important;
+        /* لون السهم */
+        /* border-right: .3em solid transparent;
+    border-left: .3em solid transparent; */
+    }
+
+
+    /* نضيف الكلاس للصور */
+
+    .custom-hr {
+        width: 80%;
+        /* يصغر عرض الخط (غيّر النسبة حسب رغبتك) */
+        margin: auto;
+        /* يخليه بالنص */
+        border: none;
+        /* نشيل الـ border الافتراضي */
+        border-top: 2px solid #ccc;
+        /* خط أنحف + لون أفتح */
+        opacity: 0.8;
+        /* درجة الشفافية */
+    }
+
+    .number {
+        font-size: 180px;
+        font-weight: 700;
+        color: #f0f0f0;
+        line-height: 1;
+        background: repeating-linear-gradient(-45deg,
+                /* diagonal direction */
+                #e0e0e0,
+                /* light gray stripe */
+                #e0e0e0 4px,
+                /* stripe thickness */
+                #ffffff 4px,
+                /* space between stripes */
+                #ffffff 8px);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .carousel-img {
+        width: 200px;
+        /* يقلل عرض كل صورة */
+        height: 200px;
+        /* يقلل ارتفاع كل صورة */
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .carousel-img:hover {
+        transform: scale(1.1);
+        cursor: pointer;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        /* الظل */
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        background-color: black;
+        /* لون السهم */
+        border-radius: 50%;
+        /* دائرة حول السهم */
+        padding: 10px;
+        /* مساحة داخلية لتكبر الدائرة */
+    }
+
+    /* لتصحيح مكان الأسهم خارج الصور */
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 5%;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .carousel-control-prev {
+        left: -50px;
+    }
+
+    .carousel-control-next {
+        right: -50px;
+    }
+
+
+    .floating-img {
+        animation: float 4s ease-in-out infinite alternate;
+        /* حركة مستمرة */
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-20px);
+            /* تتحرك للأعلى */
+        }
+
+        100% {
+            transform: translateY(0);
+            /* ترجع لأسفل */
+        }
+    }
+
+    .fade-up {
+        opacity: 0;
+        /* مخفية بالبداية */
+        transform: translateY(50px);
+        /* تحت شوية */
+        transition: all 0.8s ease-out;
+        /* سرعة التحريك */
+    }
+
+    .fade-up.show {
+        opacity: 1;
+        transform: translateY(0);
+        /* تصبح بمكانها الطبيعي */
+    }
+
+    .scroll-progress {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 9999;
+    }
+
+    .scroll-top {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: #333;
+    }
+
+    .scroll-text {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-size: 14px;
+        margin-bottom: 10px;
+        color: #555;
+    }
+
+    .scroll-line {
+        width: 2px;
+        height: 200px;
+        background: #ddd;
+        position: relative;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    .scroll-point {
+        display: block;
+        width: 100%;
+        background: #0d6efd;
+        /* Bootstrap primary color */
+        position: absolute;
+        bottom: 0;
+        transition: height 0.2s linear;
+    }
+</style>
+
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top initial">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center text-white fw-bold" href="/index.html">
+                <i class="bi bi-apple" style="color: #9c9c9c;  font-size: 2.2rem;"></i>
+                <span style="font-size: 1.7rem; margin-left: 0.5rem;">iPhone</span>
+            </a>
+
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse me-5" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle me-5" href="#" id="navbarDropdownMenuLink" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Company
+                        </a>
+                        <ul class="dropdown-menu me-5" aria-labelledby="navbarDropdownMenuLink"
+                            style="background-color: rgb(81, 80, 80); width: 300px;">
+
+                            <li>
+
+
+                                <a class="dropdown-item text-white ms-3" href="#"> <i class="bi bi-people-fill  me-3"
+                                        style="color: #1c0c4d; font-size:x-large;"></i>About</a>
+                            </li>
+                            <hr>
+                            <li>
+                                <a class="dropdown-item text-white ms-3" href="#"><i class="bi bi-clock-history  me-3"
+                                        style="color: #1c0c4d; font-size:x-large;"></i>Story</a>
+                            </li>
+
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active me-5" aria-current="page" href="#">Produation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active me-5" aria-current="page" href="#"> What We Offer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active me-5" aria-current="page" href="#">Activites</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link me-5" href="#">Sustainability</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link me-5" href="#">Contact</a>
+                    </li>
+                    <li class="nav-item dropdown me-5">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg"
+                                alt="USA Flag" style="width:20px; height:10px;">
+
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink"
+                            style="background-color: rgb(0, 0, 0);width: 200px;">
+                            <li>
+                                <div style="display: flex;">
+
+                                    <img class=mt-2
+                                        src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Flag_of_Jordan.svg"
+                                        alt="Jordan Flag" style="width:30px; height:12px;">
+                                    <a class="dropdown-item ms-5 px-5 " href="#"
+                                        style="color: rgb(226, 244, 244);">Arabic</a>
+                                </div>
+
+                            </li>
+
+
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress d-none d-md-block">
+        <a href="#" class="scroll-top" aria-label="scroll to top">
+            <span class="scroll-text">Scroll</span>
+            <span class="scroll-line">
+                <span class="scroll-point" style="height:0%;"></span>
+            </span>
+        </a>
+    </div>
+    <div class="container-fluid py-5 mt-5   " data-aos="fade-right" data-aos-duration="1200">
+
+        <h1 style="margin-left: 10%; ; font-size: 500% ;">iphone</h1>
+
+        <h1 style="margin-left: 25%;  font-size: 500%;">Apple</h1>
+        <p style="margin-left: 70%; color: #9c9c9c;">Morganite for phone Technology</p>
+    </div>
+
+
+    <hr class="custom-hr ">
+
+
+
+    <div class="container mt-5 ">
+        <div class="row align-items-start  w-100 m-0">
+
+
+
+
+            <div class="container ">
+                <div class="row align-items-start  w-100 m-0"> <!-- align-items-start للتساوي من الأعلى -->
+
+                    <!-- الرقم الكبير -->
+                    <div class="col-md-3 number d-flex justify-content-center ">
+                        01
+                    </div>
+
+                    <!-- عنوان صغير -->
+                    <div class="col-md-3 fade-up     d-flex justify-content-center  "
+                        style="font-size: 400%; padding-top: 20px;">
+                        Iphone 11
+                    </div>
+
+                    <!-- فقرة -->
+                    <div class="col-md-6  fade-up  d-flex justify-content-center" style="padding-top: 20px;">
+                        At our factory, we prioritize ope rating advanced production lines that meet the highest
+                        standards of
+                        quality and efficiency to deliver high-quality products that cater to various market needs. Our
+                        production process relies on modern technologies that ensure precise blending and optimal spice
+                        processing. Raw materials are carefully selected and go through advanced production stages using
+                        state-of-the-art equipment, which helps preserve the freshness and quality of the final product.
+                        Thanks
+                        to this advanced technology, we are able to meet large and diverse orders while maintaining
+                        consistent
+                        product quality and safety. Our ability to control each stage of production ensures that
+                        products reach
+                        our customers in the best possible condition, ready for use in their industries.
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <img src="/q.avif" width="200" height="200" class="floating-img" alt="">
+            </div>
+            <div class="col-md-6 text-end">
+                <img src="https://img.freepik.com/free-photo/cartoon-phone-14-pro-back-left-view-white-background_187299-35401.jpg?t=st=1756380809~exp=1756384409~hmac=4decf44e8a7fb8e51946a42bf284df7e5f749ae5bd9486aa108e9dbc125c354a"
+                    width="200" height="200" class="floating-img" alt="">
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="container ">
+        <div class="row align-items-start  w-100 m-0"> <!-- align-items-start للتساوي من الأعلى -->
+
+            <!-- الرقم الكبير -->
+            <div class="col-md-3 number d-flex justify-content-center ">
+                02
+            </div>
+
+            <!-- عنوان صغير -->
+            <div class="col-md-3 fade-up     d-flex justify-content-center  "
+                style="font-size: 400%; padding-top: 20px;">
+                Iphone 11 plus
+            </div>
+
+            <!-- فقرة -->
+            <div class="col-md-6  fade-up  d-flex justify-content-center" style="padding-top: 20px;">
+                At our factory, we prioritize ope rating advanced production lines that meet the highest standards of
+                quality and efficiency to deliver high-quality products that cater to various market needs. Our
+                production process relies on modern technologies that ensure precise blending and optimal spice
+                processing. Raw materials are carefully selected and go through advanced production stages using
+                state-of-the-art equipment, which helps preserve the freshness and quality of the final product. Thanks
+                to this advanced technology, we are able to meet large and diverse orders while maintaining consistent
+                product quality and safety. Our ability to control each stage of production ensures that products reach
+                our customers in the best possible condition, ready for use in their industries.
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div style=" padding: 6%;">
+
+    </div>
+
+
+    <div class="container">
+        <div class="row align-items-start  w-100 m-0"> <!-- align-items-start للتساوي من الأعلى -->
+
+            <!-- الرقم الكبير -->
+            <div class="col-md-3 number d-flex justify-content-center">
+                03
+            </div>
+
+            <!-- عنوان صغير -->
+            <div class="col-md-3 fade-up" style="font-size: 400%; padding-top: 20px;">
+                ipone 13
+            </div>
+
+            <!-- فقرة -->
+            <div class="col-md-6 fade-up d-flex justify-content-center" style="padding-top: 20px; ">
+                At our factory, we prioritize operating advanced production lines that meet the highest standards of
+                quality and efficiency to deliver high-quality products that cater to various market needs. Our
+                production process relies on modern technologies that ensure precise blending and optimal spice
+                processing. Raw materials are carefully selected and go through advanced production stages using
+                state-of-the-art equipment, which helps preserve the freshness and quality of the final product. Thanks
+                to this advanced technology, we are able to meet large and diverse orders while maintaining consistent
+                product quality and safety. Our ability to control each stage of production ensures that products reach
+                our customers in the best possible condition, ready for use in their industries.
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="container-fluid">
+        <div class="row ">
+            <div class="col-md-6">
+                <img src="/11iphone.jpg" width="200" height="200" class="floating-img" alt="">
+            </div>
+            <div class="col-md-6 text-end">
+                <img src="https://img.freepik.com/free-vector/new-modern-realistic-front-view-black-iphone-mockup-isolated-white-mobile-template-vector_90220-957.jpg?t=st=1756382868~exp=1756386468~hmac=d7a7f3fb8509fa679a0c4e72dc80a25f31644ae7d6c05159a17d13a6cd296b45&w=1060"
+                    width="200" height="200" class="floating-img" alt="">
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row align-items-start  w-100 m-0"> <!-- align-items-start للتساوي من الأعلى -->
+
+            <!-- الرقم الكبير -->
+            <div class="col-md-3 number d-flex justify-content-center">
+                04
+            </div>
+
+            <!-- عنوان صغير -->
+            <div class="col-md-3 fade-up d-flex justify-content-center" style="font-size: 400%; padding-top: 20px;">
+                ipone 12
+            </div>
+
+            <!-- فقرة -->
+            <div class="col-md-6 fade-up d-flex justify-content-center" style="padding-top: 20px;">
+                At our factory, we prioritize operating advanced production lines that meet the highest standards of
+                quality and efficiency to deliver high-quality products that cater to various market needs. Our
+                production process relies on modern technologies that ensure precise blending and optimal spice
+                processing. Raw materials are carefully selected and go through advanced production stages using
+                state-of-the-art equipment, which helps preserve the freshness and quality of the final product. Thanks
+                to this advanced technology, we are able to meet large and diverse orders while maintaining consistent
+                product quality and safety. Our ability to control each stage of production ensures that products reach
+                our customers in the best possible condition, ready for use in their industries.
+            </div>
+
+        </div>
+
+    </div>
+
+    <div style=" padding: 6%;">
+
+    </div>
+
+    <div class="container ">
+        <div class="row align-items-start w-100 m-0"> <!-- align-items-start للتساوي من الأعلى -->
+
+            <!-- الرقم الكبير -->
+            <div class="col-md-3 number d-flex justify-content-center">
+                05
+            </div>
+
+            <!-- عنوان صغير -->
+            <div class="col-md-3 fade-up d-flex justify-content-center" style="font-size: 400%; padding-top: 20px;">
+                iphone14
+            </div>
+
+            <!-- فقرة -->
+            <div class="col-md-6 fade-up d-flex justify-content-center" style="padding-top: 20px;">
+                At our factory, we prioritize operating advanced production lines that meet the highest standards of
+                quality and efficiency to deliver high-quality products that cater to various market needs. Our
+                production process relies on modern technologies that ensure precise blending and optimal spice
+                processing. Raw materials are carefully selected and go through advanced production stages using
+                state-of-the-art equipment, which helps preserve the freshness and quality of the final product. Thanks
+                to this advanced technology, we are able to meet large and diverse orders while maintaining consistent
+                product quality and safety. Our ability to control each stage of production ensures that products reach
+                our customers in the best possible condition, ready for use in their industries.
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <img src="https://img.freepik.com/free-photo/cartoon-phone-14-pro-back-view-white-background_187299-35405.jpg?t=st=1756380809~exp=1756384409~hmac=edd390fba6f79d3e3f062540621daf2a1d9592aee16ddbbe6cd699436aa56103&w=1060"
+                    width="200" height="200" class="floating-img" alt="">
+            </div>
+            <div class="col-md-6 text-end">
+                <img src="/img/137510023_10344523.png" width="200" height="200" class="floating-img" alt="">
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row align-items-start w-100 m-0"> <!-- align-items-start للتساوي من الأعلى -->
+
+            <!-- الرقم الكبير -->
+            <div class="col-md-3 number d-flex justify-content-center">
+                06
+            </div>
+
+            <!-- عنوان صغير -->
+            <div class="col-md-3 d-flex justify-content-center" style="font-size: 400%; padding-top: 20px;">
+                iphone ES
+            </div>
+
+            <!-- فقرة -->
+            <div class="col-md-6 d-flex justify-content-center" style="padding-top: 20px;">
+                At our factory, we prioritize operating advanced production lines that meet the highest standards of
+                quality and efficiency to deliver high-quality products that cater to various market needs. Our
+                production process relies on modern technologies that ensure precise blending and optimal spice
+                processing. Raw materials are carefully selected and go through advanced production stages using
+                state-of-the-art equipment, which helps preserve the freshness and quality of the final product. Thanks
+                to this advanced technology, we are able to meet large and diverse orders while maintaining consistent
+                product quality and safety. Our ability to control each stage of production ensures that products reach
+                our customers in the best possible condition, ready for use in their industries.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="container my-5">
+        <div class="row align-items-center">
+
+            <!-- صورة أقصى الشمال -->
+            <div class="col-md-2 text-start">
+                <img src="https://img.freepik.com/free-psd/realistic-mobile-device-isolated_23-2150427379.jpg?t=st=1756381942~exp=1756385542~hmac=d99eb181d8c1fbc338a07e66600b729c2ac0c029ee9983bc77f21110ea56bf31&w=1060"
+                    alt="Left" class="img-fluid floating-img" style="max-width: 100px;">
+            </div>
+
+            <!-- النص والفقرة في الوسط -->
+            <div class="col-md-8 text-center">
+                <P>Quality Certificates</P>
+                <h1 style="margin-top: 15px; color: #0a0a0a;">Achievements</h1>
+            </div>
+
+            <!-- صورة أقصى اليمين -->
+            <div class="col-md-2 text-end">
+                <img src="https://img.freepik.com/free-photo/cartoon-phone-14-pro-back-left-view-white-background_187299-35401.jpg?t=st=1756380809~exp=1756384409~hmac=4decf44e8a7fb8e51946a42bf284df7e5f749ae5bd9486aa108e9dbc125c354a"
+                    alt="Right" class="img-fluid  floating-img " style="max-width: 100px;">
+            </div>
+
+        </div>
+
+        <div class="container" style="max-width: 900px;"> <!-- يقلل عرض السلايدر -->
+            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+
+                    <!-- السلايد الأول -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <img src="/img/20.jpg" class="d-block carousel-img" alt="...">
+                            </div>
+                            <div class="col-md-3">
+                                <img src="/img/22.jpg" class="d-block carousel-img" alt="...">
+                            </div>
+                            <div class="col-md-3">
+                                <img src="/img/24.jpg" class="d-block carousel-img" alt="...">
+                            </div>
+                            <div class="col-md-3">
+                                <img src="/img/25.jpg" class="d-block carousel-img" alt="...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- السلايد الثاني -->
+                    <div class="carousel-item active">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <img src="/img/19.jpg" class="d-block carousel-img" alt="...">
+                            </div>
+                            <div class="col-md-3">
+                                <img src="/img/13.jpg" class="d-block carousel-img" alt="...">
+                            </div>
+                            <div class="col-md-3">
+                                <img src="/img/15.jpg" class="d-block carousel-img" alt="...">
+                            </div>
+                            <div class="col-md-3">
+                                <img src="/img/16.jpg" class="d-block carousel-img" alt="...">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- أزرار التحكم -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
+                    data-bs-slide="prev">
+                    <i class="bi bi-chevron-left" style="font-size:2rem; color:black;"></i>
+                </button>
+
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
+                    data-bs-slide="next">
+                    <i class="bi bi-chevron-right" style="font-size:2rem; color:black;"></i>
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <footer class="bg-dark hero-s text-white  pt-5 pb-4"
+        style="min-height: 400px; display: flex; align-items: flex-end;  font-weight: 900px;">
+
+        <div class="container w-100">
+            <div class="row text-center text-md-left">
+                <!-- Column 1 -->
+                <div class="col-md-3 mb-4">
+                    <i class="bi bi-chat-left-text" style="font-size: 2.5rem;"></i>
+                    <h6 class="mt-2">ABOUT MORGANTE</h6>
+                    <p>Raeh product <br> perfection</p>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="col-md-3 mb-4">
+                    <i class="bi bi-telephone-inbound" style="font-size: 2.5rem;"></i>
+                    <h6 class="mt-2">PHONE</h6>
+                    <p>+962 77 6 7777 20</p>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="col-md-3 mb-4">
+                    <i class="bi bi-envelope-open" style="font-size: 2.5rem;"></i>
+                    <h6 class="mt-2">EMAIL</h6>
+                    <p>info@morganitegroup.com</p>
+                </div>
+
+                <!-- Column 4 -->
+                <div class="col-md-3 mb-4">
+                    <i class="bi bi-geo-alt" style="font-size: 2.5rem;"></i>
+                    <h6 class="mt-2">LOCATION</h6>
+                    <p>Amman, Abu Alanda Industrial <br> Area, Abdul Razzaq Ar Rabih St.</p>
+                </div>
+            </div>
+
+            <hr class="border-light">
+
+            <!-- Bottom Section: Social & Partners -->
+            <div class="row text-center align-items-center mt-3">
+                <!-- Social Icons -->
+                <div class="col-md-4 mb-3 d-flex justify-content-center">
+                    <a href="#" class="text-white fs-5 me-4"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white fs-5 me-4"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="text-white fs-5 me-4"><i class="bi bi-whatsapp"></i></a>
+                    <a href="#" class="text-white fs-5"><i class="bi bi-instagram"></i></a>
+                </div>
+
+                <!-- Platform -->
+                <div class="col-md-4 mb-3">
+                    <p class="mb-0"><i class="bi bi-apple me-2"></i>iPhone</p>
+                </div>
+
+                <!-- Powered By -->
+                <div class="col-md-4 mb-3 d-flex justify-content-center align-items-center">
+                    <img src="/img/1.png" alt="Logo1" style="width: 40px; height:auto;" class="me-2">
+                    <span class="me-2">Powered By</span>
+                    <img src="/img/3.jpg" alt="Logo2" style="width: 40px; height:auto;">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+
+    <script>
+        const navbar = document.querySelector('.navbar');
+
+
+
+        const scrollPoint = document.querySelector(".scroll-point");
+
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (scrollTop / docHeight) * 100;
+            scrollPoint.style.height = scrolled + "%";
+        });
+
+        // Scroll to top on click
+        document.querySelector(".scroll-top").addEventListener("click", (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        const faders = document.querySelectorAll('.fade-up');
+
+        const appearOptions = {
+            threshold: 0.2, // نسبة ظهور العنصر
+        };
+
+        const appearOnScroll = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('show'); // يضيف الكلاس ويعمل الأنميشن
+                observer.unobserve(entry.target);   // يوقف المراقبة بعد الظهور
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+
+
+
+        AOS.init();
+
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+
+</body>
+
+</html>
